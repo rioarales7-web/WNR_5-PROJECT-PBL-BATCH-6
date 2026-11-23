@@ -87,7 +87,7 @@ app.use('/api', ruteTidakDitemukan);
 const clientDist = path.join(env.rootDir, 'client', 'dist');
 if (env.nodeEnv === 'production' && fs.existsSync(clientDist)) {
   app.use(express.static(clientDist));
-  app.get('*', (_req, res) => {
+  app.get('*', (req, res) => { if (req.path.startsWith('/img/') || req.path.startsWith('/uploads/')) return res.sendStatus(404);
     res.sendFile(path.join(clientDist, 'index.html'));
   });
 }

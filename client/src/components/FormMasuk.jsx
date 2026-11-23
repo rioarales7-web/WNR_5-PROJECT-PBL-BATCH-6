@@ -253,61 +253,6 @@ export default function FormMasuk({
             Daftar Akun
           </Link>
         </p>
-
-        <div className="rounded-xl border border-[var(--warna-garis)] bg-[var(--warna-permukaan-sekunder)]/60 overflow-hidden">
-          <button
-            type="button"
-            onClick={() => setBukaSimulasi((b) => !b)}
-            aria-expanded={bukaSimulasi}
-            className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold text-[var(--warna-teks)] hover:bg-[var(--warna-permukaan-sekunder)] cursor-pointer"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <KeyRound className="w-3.5 h-3.5 text-[#0f5c6e] dark:text-cyan-300" />
-              <span>Akun Simulasi Pengujian (Email &amp; Password)</span>
-            </span>
-            {bukaSimulasi ? (
-              <ChevronUp className="w-4 h-4 text-[var(--warna-teks-redup)]" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-[var(--warna-teks-redup)]" />
-            )}
-          </button>
-
-          {bukaSimulasi && (
-            <div className="px-3.5 pb-3.5 pt-1 space-y-2 border-t border-[var(--warna-garis)]">
-              <p className="text-[11px] text-[var(--warna-teks-redup)]">
-                Password semua akun simulasi:{' '}
-                <code className="font-mono font-semibold text-[var(--warna-teks)]">
-                  {KATA_SANDI_SIMULASI}
-                </code>
-              </p>
-
-              <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
-                {AKUN_SIMULASI_PUBLIK.map((akun) => (
-                  <div
-                    key={akun.user_id}
-                    className="rounded-lg border border-[var(--warna-garis)] bg-[var(--warna-permukaan)] p-2.5 flex items-center justify-between gap-2"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-[var(--warna-teks)] truncate">
-                        {akun.label_peran}
-                      </p>
-                      <p className="text-[11px] text-[var(--warna-teks-redup)] truncate">
-                        {akun.email} · {akun.no_hp}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => isiAkunSimulasi(akun)}
-                      className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#14452F] text-white hover:bg-[#0d3322] shrink-0 tombol-halus cursor-pointer"
-                    >
-                      Isi
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
       </div>
     </div>
   );
