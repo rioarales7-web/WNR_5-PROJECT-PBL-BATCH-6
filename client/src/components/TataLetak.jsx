@@ -10,12 +10,14 @@ import {
   Sun,
   User,
 } from 'lucide-react';
+import { useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useKeranjang } from '../context/KeranjangContext.jsx';
 import { useTema } from '../context/TemaContext.jsx';
 import { PERAN_PRODUSEN } from '../utils/format.js';
 import Footer from './Footer.jsx';
+import TombolNavigasi from './TombolNavigasi.jsx';
 import KotakPencarian from './KotakPencarian.jsx';
 
 export default function TataLetak({ children }) {
@@ -24,6 +26,11 @@ export default function TataLetak({ children }) {
   const { gelap, gantiTema } = useTema();
   const navigasi = useNavigate();
   const { pathname } = useLocation();
+
+  // Setiap pindah halaman, mulai dari paling atas
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
 
   const adalahHalamanAwalPenuh = !pengguna && pathname === '/';
 
@@ -124,6 +131,7 @@ export default function TataLetak({ children }) {
             : 'flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-12'
         }
       >
+        {pengguna && !adalahHalamanAwalPenuh && <TombolNavigasi />}
         {children}
       </main>
 

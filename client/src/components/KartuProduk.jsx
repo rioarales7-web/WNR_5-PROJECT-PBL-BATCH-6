@@ -6,7 +6,10 @@ import GambarKomoditas from './GambarKomoditas.jsx';
 export default function KartuProduk({ produk }) {
   const gambarSrc =
     produk.url_gambar ||
-    (produk.gambar && produk.gambar.startsWith('/uploads/')
+    (produk.gambar &&
+    (produk.gambar.startsWith('/uploads/') ||
+      produk.gambar.startsWith('/img/') ||
+      produk.gambar.startsWith('http'))
       ? produk.gambar
       : `/img/${produk.gambar || `${produk.produk_id}.jpg`}`);
 

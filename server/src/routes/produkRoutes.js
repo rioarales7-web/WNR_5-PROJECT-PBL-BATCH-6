@@ -8,6 +8,7 @@ import {
   tambahUlasanProduk,
   ubahProduk,
 } from '../controllers/produkController.js';
+import { hapusFotoProduk, hapusProduk } from '../controllers/produkHapusController.js';
 import { izinkanPeran, opsionalLogin, wajibLogin } from '../middleware/auth.js';
 import { unggahFotoProduk } from '../middleware/unggah.js';
 
@@ -32,5 +33,8 @@ router.put(
   unggahFotoProduk.single('gambar'),
   ubahProduk
 );
+
+router.delete('/:id/foto', wajibLogin, izinkanPeran('Petani', 'Nelayan', 'Peternak', 'Admin'), hapusFotoProduk);
+router.delete('/:id', wajibLogin, izinkanPeran('Petani', 'Nelayan', 'Peternak', 'Admin'), hapusProduk);
 
 export default router;

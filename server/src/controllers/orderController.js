@@ -387,7 +387,7 @@ export async function ringkasanBeranda(req, res, next) {
       rata_rating: Number(item.rata_rating || 0),
       jumlah_ulasan: Number(item.jumlah_ulasan || 0),
       url_gambar:
-        item.gambar && item.gambar.startsWith('/uploads/')
+        item.gambar && (item.gambar.startsWith('/') || item.gambar.startsWith('http'))
           ? item.gambar
           : `/img/${item.gambar || `${item.produk_id}.jpg`}`,
     }));

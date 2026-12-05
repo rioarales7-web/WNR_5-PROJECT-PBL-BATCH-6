@@ -12,6 +12,9 @@ export default function HalamanJualPanen() {
   const [galat, setGalat] = useState('');
   const [sukses, setSukses] = useState('');
 
+  const [konfirmasi, setKonfirmasi] = useState(null);
+  const [memproses, setMemproses] = useState(false);
+
   const [editId, setEditId] = useState(null);
   const [form, setForm] = useState({
     sektor: 'Pertanian',
@@ -103,6 +106,27 @@ export default function HalamanJualPanen() {
     }
   };
 
+  const jalankanHapus = async () => {
+    if (!konfirmasi) return;
+    const { jenis, item } = konfirmasi;
+    setMemproses(true);
+    setGalat('');
+    try {
+      const alamat =
+        jenis === 'foto' ? `/produk/${item.produk_id}/foto` : `/produk/${item.produk_id}`;
+      const res = await panggilApi(alamat, { method: 'DELETE' });
+      toastSukses(res.pesan);
+      if (editId === item.produk_id) resetForm();
+      await muatProduk();
+    } catch (err) {
+      setGalat(err.message);
+      toastGalat(err.message);
+    } finally {
+      setKonfirmasi(null);
+      setMemproses(false);
+    }
+  };
+
   const mulaiEdit = (item) => {
     setEditId(item.produk_id);
     setForm({
@@ -118,6 +142,46 @@ export default function HalamanJualPanen() {
 
   return (
     <div className="space-y-6">
+      {konfirmasi && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+          onClick={() => !memproses && setKonfirmasi(null)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl bg-white dark:bg-[#12201b] border border-stone-200 dark:border-emerald-900/60 p-6 space-y-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-lg font-bold">
+              {konfirmasi.jenis === 'foto' ? 'Hapus foto produk?' : 'Hapus produk ini?'}
+            </h2>
+            <p className="text-sm text-[#53665c] dark:text-emerald-200/75">
+              {konfirmasi.jenis === 'foto'
+                ? `Foto ${konfirmasi.item.nama_komoditas} akan dihapus dari server dan tidak bisa dikembalikan.`
+                : `${konfirmasi.item.nama_komoditas} akan dihapus dari katalog. Jika sudah pernah dipesan, produk hanya dinonaktifkan agar riwayat pesanan tetap utuh.`}
+            </p>
+            <div className="flex gap-2 justify-end">
+              <button
+                type="button"
+                disabled={memproses}
+                onClick={() => setKonfirmasi(null)}
+                className="h-10 px-4 rounded-xl border border-stone-300 dark:border-emerald-800 text-sm cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={memproses}
+                onClick={jalankanHapus}
+                className="h-10 px-4 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 disabled:opacity-60 cursor-pointer"
+              >
+                {memproses ? 'Menghapus...' : 'Ya, hapus'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <div>
         <h1 className="text-2xl sm:text-3xl font-bold">Jual Hasil Panen</h1>
         <p className="text-sm text-[#53665c] dark:text-emerald-200/75">
@@ -329,7 +393,7 @@ export default function HalamanJualPanen() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0 sm:max-w-[16rem] sm:justify-end">
                   <button
                     type="button"
                     onClick={() => mulaiEdit(item)}
@@ -343,6 +407,22 @@ export default function HalamanJualPanen() {
                     className="h-9 px-3 rounded-xl border border-stone-300 dark:border-emerald-800 text-xs font-semibold cursor-pointer"
                   >
                     {item.status_produk === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan'}
+                  </button>
+                  {item.gambar && item.gambar.startsWith('/uploads/') && (
+                    <button
+                      type="button"
+                      onClick={() => setKonfirmasi({ jenis: 'foto', item })}
+                      className="h-9 px-3 rounded-xl border border-stone-300 dark:border-emerald-800 text-xs font-semibold cursor-pointer"
+                    >
+                      Hapus Foto
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setKonfirmasi({ jenis: 'produk', item })}
+                    className="h-9 px-3 rounded-xl border border-red-300 dark:border-red-900 text-xs font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                  >
+                    Hapus
                   </button>
                 </div>
               </div>

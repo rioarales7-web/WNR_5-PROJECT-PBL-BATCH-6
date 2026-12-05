@@ -12,7 +12,7 @@ export const env = {
   rootDir,
   port: Number(process.env.PORT) || 3000,
   nodeEnv: process.env.NODE_ENV || 'development',
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5000',
+  clientUrl: process.env.CLIENT_URL || 'https://agro.rioarales.tech',
   db: {
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT) || 3306,
