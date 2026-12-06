@@ -96,7 +96,7 @@ async function pastikanTabelFaq() {
       jawaban TEXT NOT NULL,
       urutan INT NOT NULL DEFAULT 0,
       status_aktif TINYINT(1) NOT NULL DEFAULT 1,
-      diperbarui_oleh INT UNSIGNED NULL,
+      diperbarui_oleh INT NULL,
       updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
       INDEX idx_faq_aktif_urutan (status_aktif, urutan, faq_id),
