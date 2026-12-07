@@ -99,7 +99,7 @@ export async function buatPembayaran(req, res, next) {
           order_id, kode_transaksi_bank, tahap_pembayaran, metode_pembayaran,
           nominal_dibayar_idr, nominal_usd, bank_pengirim_tujuan,
           status_pembayaran, batas_waktu_bayar
-        ) VALUES (?, ?, ?, ?, ?, ?, ?,'Menunggu_Pembayaran', ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?,'Menunggu', ?)`,
         [
           orderId,
           instruksi.kode_transaksi_bank,

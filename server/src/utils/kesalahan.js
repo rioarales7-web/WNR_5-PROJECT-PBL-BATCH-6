@@ -37,7 +37,8 @@ export function penanganGalat(err, _req, res, _next) {
     });
   }
 
-  console.error('Galat server:', err.message);
+  console.error('Galat server:', _req.method, _req.originalUrl, err.code || '', err.sqlMessage || err.message);
+  if (err.stack) console.error(err.stack);
   return res.status(500).json({
     sukses: false,
     pesan: 'Terjadi kesalahan pada server. Silakan coba beberapa saat lagi.',

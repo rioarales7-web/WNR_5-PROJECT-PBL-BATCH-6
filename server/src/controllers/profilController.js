@@ -13,7 +13,7 @@ async function ensureTabelKredensialDokumen() {
   await query(`
     CREATE TABLE IF NOT EXISTS kredensial_produsen (
       kredensial_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-      user_id INT NOT NULL,
+      user_id INT UNSIGNED NOT NULL,
       sektor ENUM('Pertanian', 'Perikanan', 'Peternakan') NOT NULL,
       nomor_registrasi_sektor VARCHAR(120) NOT NULL DEFAULT '',
       lembaga_penerbit VARCHAR(160) NOT NULL DEFAULT '',
@@ -36,7 +36,7 @@ async function ensureTabelKredensialDokumen() {
   await query(`
     CREATE TABLE IF NOT EXISTS dokumen_verifikasi_produsen (
       dokumen_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-      user_id INT NOT NULL,
+      user_id INT UNSIGNED NOT NULL,
       jenis_dokumen VARCHAR(120) NOT NULL,
       nomor_dokumen VARCHAR(100) NOT NULL DEFAULT '',
       nama_file_asli VARCHAR(255) NOT NULL,
