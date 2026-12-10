@@ -99,10 +99,7 @@ async function pastikanTabelFaq() {
       diperbarui_oleh INT UNSIGNED NULL,
       updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      INDEX idx_faq_aktif_urutan (status_aktif, urutan, faq_id),
-      CONSTRAINT fk_faq_admin
-        FOREIGN KEY (diperbarui_oleh) REFERENCES users (user_id)
-        ON DELETE SET NULL ON UPDATE CASCADE
+      INDEX idx_faq_aktif_urutan (status_aktif, urutan, faq_id)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
 

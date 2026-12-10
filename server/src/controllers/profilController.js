@@ -26,10 +26,7 @@ async function ensureTabelKredensialDokumen() {
       updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       UNIQUE KEY uq_kredensial_user (user_id),
       INDEX idx_kredensial_sektor (sektor),
-      INDEX idx_kredensial_status (status_verifikasi),
-      CONSTRAINT fk_kredensial_user
-        FOREIGN KEY (user_id) REFERENCES users (user_id)
-        ON DELETE CASCADE ON UPDATE CASCADE
+      INDEX idx_kredensial_status (status_verifikasi)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
 
@@ -46,10 +43,7 @@ async function ensureTabelKredensialDokumen() {
       status_dokumen ENUM('Menunggu', 'Terverifikasi', 'Ditolak') NOT NULL DEFAULT 'Menunggu',
       diunggah_pada TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
       INDEX idx_dokumen_user (user_id),
-      INDEX idx_dokumen_status (status_dokumen),
-      CONSTRAINT fk_dokumen_user
-        FOREIGN KEY (user_id) REFERENCES users (user_id)
-        ON DELETE CASCADE ON UPDATE CASCADE
+      INDEX idx_dokumen_status (status_dokumen)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
   tabelKredensialSiap = true;
