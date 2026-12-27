@@ -301,7 +301,10 @@ export default function HalamanJualPanen() {
                 min="1"
                 required
                 value={form.harga_idr}
-                onChange={(e) => setForm((f) => ({ ...f, harga_idr: e.target.value }))}
+                onChange={(e) =>
+                  // Saat mengubah produk, kosongkan USD lama agar dihitung ulang dari kurs
+                  setForm((f) => ({ ...f, harga_idr: e.target.value, ...(editId && { harga_usd: '' }) }))
+                }
                 className="w-full h-11 px-3 rounded-xl border border-stone-300 dark:border-emerald-800 bg-transparent text-sm angka-tabular"
               />
             </div>
