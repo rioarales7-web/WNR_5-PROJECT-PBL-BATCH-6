@@ -5,7 +5,7 @@ const KUNCI_TOKEN = 'agromaritim_token';
 // Data simulasi hanya aktif saat `npm run dev` tanpa backend.
 // Build production selalu memakai API asli; paksa lewat VITE_PAKAI_SIMULASI=true/false.
 const PAKAI_SIMULASI =
-  (import.meta.env.VITE_PAKAI_SIMULASI ?? (import.meta.env.DEV ? 'true' : 'false')) === 'true';
+  (import.meta.env.VITE_PAKAI_SIMULASI ?? 'false') === 'true';
 
 export function ambilToken() {
   return localStorage.getItem(KUNCI_TOKEN) || '';

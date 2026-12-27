@@ -12,11 +12,15 @@ import {
   perbaruiFaqAdmin,
   tambahFaqAdmin,
 } from '../controllers/faqController.js';
+import { daftarPengguna, daftarSemuaProduk, ubahStatusPengguna } from '../controllers/kelolaController.js';
 import { izinkanPeran, wajibLogin } from '../middleware/auth.js';
 
 const router = Router();
 
 router.use(wajibLogin, izinkanPeran('Admin'));
+router.get('/pengguna', daftarPengguna);
+router.patch('/pengguna/:userId', ubahStatusPengguna);
+router.get('/produk', daftarSemuaProduk);
 router.get('/legal', daftarVerifikasiLegal);
 router.patch('/legal/:profilId', prosesVerifikasiLegal);
 router.get('/pembayaran', daftarPembayaranAdmin);

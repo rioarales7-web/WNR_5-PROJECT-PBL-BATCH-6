@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { panggilApi } from '../api/klienApi.js';
 import { KeadaanKosong, MemuatHalaman, PesanGalat } from '../components/KeadaanHalaman.jsx';
 import { useToast } from '../context/ToastContext.jsx';
+import KelolaData from '../components/KelolaData.jsx';
 import { formatRupiah, labelMetodeBayar, labelStatusPengiriman } from '../utils/format.js';
 
 const TAB_VALID = ['legal', 'pembayaran', 'pengiriman', 'faq'];
@@ -224,6 +225,8 @@ export default function HalamanAdmin() {
           { kunci: 'pembayaran', label: 'Konfirmasi Pembayaran' },
           { kunci: 'pengiriman', label: 'Status Pengiriman' },
           { kunci: 'faq', label: 'Kelola FAQ' },
+          { kunci: 'pengguna', label: 'Pengguna' },
+          { kunci: 'produk', label: 'Produk' },
         ].map((item) => (
           <button
             key={item.kunci}
@@ -241,6 +244,8 @@ export default function HalamanAdmin() {
       </div>
 
       <PesanGalat pesan={galat} onCobaLagi={muatSemua} />
+
+      {(tab === 'pengguna' || tab === 'produk') && <KelolaData key={tab} jenis={tab} />}
 
       {pesan && (
         <div className="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 p-4 text-sm text-emerald-900 dark:text-emerald-200">

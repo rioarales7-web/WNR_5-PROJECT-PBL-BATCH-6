@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { panggilApi } from '../api/klienApi.js';
 import GambarKomoditas from '../components/GambarKomoditas.jsx';
 import { KeadaanKosong, MemuatHalaman, PesanGalat } from '../components/KeadaanHalaman.jsx';
+import PesananMasuk from '../components/PesananMasuk.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { formatRupiah, formatUsd } from '../utils/format.js';
 
@@ -129,6 +130,7 @@ export default function HalamanJualPanen() {
 
   const mulaiEdit = (item) => {
     setEditId(item.produk_id);
+    document.getElementById('form-komoditas')?.scrollIntoView({ behavior: 'smooth' });
     setForm({
       sektor: item.sektor,
       nama_komoditas: item.nama_komoditas,
@@ -189,6 +191,8 @@ export default function HalamanJualPanen() {
         </p>
       </div>
 
+      <PesananMasuk />
+
       <PesanGalat pesan={galat} />
 
       {sukses && (
@@ -199,6 +203,7 @@ export default function HalamanJualPanen() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form
+          id="form-komoditas"
           onSubmit={handleSubmit}
           className="lg:col-span-5 rounded-2xl border border-stone-200 dark:border-emerald-900/60 bg-white dark:bg-[#12201b] p-6 space-y-4"
         >

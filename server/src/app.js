@@ -28,15 +28,20 @@ app.use(
   })
 );
 
-const originDiizinkan = env.clientUrl
+const originDiizinkan = `${env.clientUrl},https://agromaritim.tech,https://www.agromaritim.tech,https://wnr-5-project-pbl-batch-c73eb.containers.snapdeploy.app`
   .split(',')
   .map((o) => o.trim())
   .filter(Boolean);
 
 app.use(
+  '/api',
   cors({
     origin(origin, callback) {
-      if (!origin || originDiizinkan.includes(origin)) {
+      if (
+        !origin ||
+        originDiizinkan.includes(origin) ||
+        /^https:\/\/agromaritim[a-z0-9-]*\.netlify\.app$/.test(origin)
+      ) {
         return callback(null, true);
       }
       return callback(new Error('Asal permintaan tidak diizinkan oleh kebijakan CORS.'));
