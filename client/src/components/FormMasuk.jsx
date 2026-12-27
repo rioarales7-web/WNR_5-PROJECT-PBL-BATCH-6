@@ -3,7 +3,6 @@ import { AlertCircle, ChevronDown, ChevronUp, Eye, EyeOff, KeyRound } from 'luci
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { AKUN_SIMULASI_PUBLIK, KATA_SANDI_SIMULASI } from '../utils/simulasiSandbox.js';
 import {
   formatPesanGalatServer,
   validasiIdentitasLogin,
@@ -18,13 +17,12 @@ export default function FormMasuk({
   className = '',
 }) {
   const { masuk } = useAuth();
-  const { toastSukses, toastGalat, toastInfo } = useToast();
+  const { toastSukses, toastGalat } = useToast();
   const navigasi = useNavigate();
 
   const [identitas, setIdentitas] = useState('');
   const [password, setPassword] = useState('');
   const [lihatSandi, setLihatSandi] = useState(false);
-  const [bukaSimulasi, setBukaSimulasi] = useState(false);
   const [memuat, setMemuat] = useState(false);
   const [disentuh, setDisentuh] = useState({ identitas: false, password: false });
   const [galatField, setGalatField] = useState({ identitas: '', password: '' });
@@ -65,15 +63,6 @@ export default function FormMasuk({
   const handleBlur = (nama, nilai) => {
     setDisentuh((prev) => ({ ...prev, [nama]: true }));
     setGalatField((prev) => ({ ...prev, [nama]: periksaField(nama, nilai) }));
-  };
-
-  const isiAkunSimulasi = (akun) => {
-    setIdentitas(akun.email);
-    setPassword(KATA_SANDI_SIMULASI);
-    setDisentuh({ identitas: false, password: false });
-    setGalatField({ identitas: '', password: '' });
-    setGalatServer({ pesan: '', status: null });
-    toastInfo(`Kredensial simulasi ${akun.label_peran} diisikan.`);
   };
 
   const handleSubmit = async (e) => {

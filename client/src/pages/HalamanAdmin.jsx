@@ -7,7 +7,7 @@ import { useToast } from '../context/ToastContext.jsx';
 import KelolaData from '../components/KelolaData.jsx';
 import { formatRupiah, labelMetodeBayar, labelStatusPengiriman } from '../utils/format.js';
 
-const TAB_VALID = ['legal', 'pembayaran', 'pengiriman', 'faq'];
+const TAB_VALID = ['legal', 'pembayaran', 'pengiriman', 'faq', 'pengguna', 'produk'];
 
 export default function HalamanAdmin() {
   const { toastSukses, toastGalat, toastInfo } = useToast();
@@ -255,7 +255,7 @@ export default function HalamanAdmin() {
 
       {memuat ? (
         <MemuatHalaman teks="Memuat data panel admin..." />
-      ) : tab === 'legal' ? (
+      ) : tab === 'pengguna' || tab === 'produk' ? null : tab === 'legal' ? (
         legalList.length === 0 ? (
           <KeadaanKosong
             judul="Tidak ada data perusahaan"

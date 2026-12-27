@@ -1,7 +1,8 @@
 const KUNCI_DATA_SIMULASI = 'agromaritim_simulasi_state_v1';
 const KURS_USD_SIMULASI = 16250;
 
-export const KATA_SANDI_SIMULASI = 'AgroSimulasi2026!';
+// Sandi akun simulasi diambil dari client/.env.local (tidak masuk git)
+const KATA_SANDI_SIMULASI = import.meta.env.VITE_SANDI_SIMULASI || '';
 
 export const AKUN_SIMULASI_PUBLIK = [
   {
