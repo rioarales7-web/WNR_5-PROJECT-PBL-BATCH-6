@@ -191,7 +191,7 @@ export default function HalamanJualPanen() {
         </p>
       </div>
 
-      <PesananMasuk />
+      <PesananMasuk onBerubah={muatProduk} />
 
       <PesanGalat pesan={galat} />
 

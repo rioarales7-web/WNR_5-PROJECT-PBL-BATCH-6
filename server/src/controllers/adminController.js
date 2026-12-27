@@ -186,6 +186,14 @@ export async function ubahStatusPengiriman(req, res, next) {
         throw new AppError('Data pengiriman tidak ditemukan.', 404);
       }
 
+      const [order] = await conn.execute(
+        'SELECT status_order FROM order_transaksi WHERE order_id = ?',
+        [orderId]
+      );
+      if (order[0]?.status_order === 'Dibatalkan') {
+        throw new AppError('Pesanan sudah dibatalkan, pengiriman tidak bisa diubah.', 409);
+      }
+
       const lama = rows[0];
       await conn.execute(
         `UPDATE pengiriman_ekspor

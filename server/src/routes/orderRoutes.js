@@ -5,6 +5,7 @@ import {
   detailOrder,
   pratinjauCheckout,
   ringkasanBeranda,
+  tanggapiPesanan,
   unduhLaporanPenjualanCsv,
   unduhLaporanTransaksiCsv,
 } from '../controllers/orderController.js';
@@ -34,5 +35,11 @@ router.post(
 );
 router.get('/', wajibLogin, daftarOrder);
 router.get('/:id', wajibLogin, detailOrder);
+router.patch(
+  '/:id/tanggapan',
+  wajibLogin,
+  izinkanPeran('Petani', 'Nelayan', 'Peternak'),
+  tanggapiPesanan
+);
 
 export default router;

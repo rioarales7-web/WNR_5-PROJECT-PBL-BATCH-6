@@ -1,18 +1,47 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { panggilApi } from '../api/klienApi.js';
+import { useAuth } from '../context/AuthContext.jsx';
+import { useToast } from '../context/ToastContext.jsx';
 import { formatRupiah } from '../utils/format.js';
 
-export default function PesananMasuk() {
+export default function PesananMasuk({ onBerubah }) {
+  const { pengguna } = useAuth();
+  const { toastSukses, toastGalat } = useToast();
+  const [memproses, setMemproses] = useState(null);
   const [orders, setOrders] = useState([]);
   const [filter, setFilter] = useState('Semua');
   const [galat, setGalat] = useState('');
 
+  const muat = useCallback(
+    () =>
+      panggilApi('/order')
+        .then((r) => setOrders(r.orders || []))
+        .catch((e) => setGalat(e.message)),
+    []
+  );
+
   useEffect(() => {
-    panggilApi('/order')
-      .then((r) => setOrders(r.orders || []))
-      .catch((e) => setGalat(e.message));
-  }, []);
+    muat();
+  }, [muat]);
+
+  const tanggapi = async (order, aksi) => {
+    if (aksi === 'tolak' && !window.confirm(`Tolak pesanan ${order.nomor_invoice}?`)) return;
+    setMemproses(order.order_id);
+    try {
+      const res = await panggilApi(`/order/${order.order_id}/tanggapan`, {
+        method: 'PATCH',
+        body: { aksi },
+      });
+      toastSukses(res.pesan);
+      onBerubah?.();
+    } catch (e) {
+      toastGalat(e.message);
+    } finally {
+      await muat();
+      setMemproses(null);
+    }
+  };
 
   const tampil = orders.filter(
     (o) => filter === 'Semua' || (o.tipe_pasar === 'Ekspor') === (filter === 'Internasional')
@@ -41,6 +70,18 @@ export default function PesananMasuk() {
               {o.tipe_pasar === 'Ekspor' ? 'Internasional' : 'Lokal'}
             </span>
             <span>{formatRupiah(o.total_tagihan_idr)} · {String(o.status_order).replaceAll('_', ' ')}</span>
+            {o.status_order === 'Menunggu_DP' && pengguna?.role_user !== 'Admin' && (
+              <span className="flex gap-2 w-full justify-end">
+                <button type="button" disabled={memproses !== null} onClick={() => tanggapi(o, 'terima')}
+                  className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#14452F] disabled:opacity-60 cursor-pointer">
+                  Terima
+                </button>
+                <button type="button" disabled={memproses !== null} onClick={() => tanggapi(o, 'tolak')}
+                  className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-red-300 text-red-600 disabled:opacity-60 cursor-pointer">
+                  Tolak
+                </button>
+              </span>
+            )}
           </li>
         ))}
       </ul>

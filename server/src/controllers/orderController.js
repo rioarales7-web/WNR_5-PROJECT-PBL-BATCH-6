@@ -236,6 +236,78 @@ export async function buatOrder(req, res, next) {
   }
 }
 
+// Produsen menerima atau menolak pesanan yang belum dibayar
+export async function tanggapiPesanan(req, res, next) {
+  try {
+    const orderId = Number(req.params.id);
+    if (!Number.isInteger(orderId) || orderId <= 0) {
+      throw new AppError('ID pesanan tidak valid.', 400);
+    }
+    const aksi = validasiEnum(req.body.aksi, ['terima', 'tolak'], 'Aksi');
+
+    await withTransaction(async (conn) => {
+      const [orders] = await conn.execute(
+        'SELECT status_order FROM order_transaksi WHERE order_id = ? FOR UPDATE',
+        [orderId]
+      );
+      if (orders.length === 0) {
+        throw new AppError('Pesanan tidak ditemukan.', 404);
+      }
+
+      const [items] = await conn.execute(
+        `SELECT d.produk_id, d.kuantitas, p.produsen_id
+         FROM detail_order d
+         INNER JOIN produk_komoditas p ON p.produk_id = d.produk_id
+         WHERE d.order_id = ?`,
+        [orderId]
+      );
+      const userId = req.pengguna.user_id;
+      if (!items.some((it) => it.produsen_id === userId)) {
+        throw new AppError('Pesanan ini bukan untuk komoditas Anda.', 403);
+      }
+      if (items.some((it) => it.produsen_id !== userId)) {
+        throw new AppError(
+          'Pesanan ini berisi komoditas dari beberapa produsen. Hubungi admin.',
+          409
+        );
+      }
+      if (orders[0].status_order !== 'Menunggu_DP') {
+        throw new AppError('Pesanan ini sudah diproses atau dibatalkan.', 409);
+      }
+
+      const [bayar] = await conn.execute(
+        `SELECT payment_id FROM pembayaran
+         WHERE order_id = ? AND status_pembayaran IN ('Menunggu', 'Lunas') LIMIT 1`,
+        [orderId]
+      );
+      if (aksi === 'tolak' && bayar.length > 0) {
+        throw new AppError('Pesanan sudah masuk tahap pembayaran. Hubungi admin.', 409);
+      }
+
+      await conn.execute('UPDATE order_transaksi SET status_order = ? WHERE order_id = ?', [
+        aksi === 'terima' ? 'Diproses' : 'Dibatalkan',
+        orderId,
+      ]);
+
+      if (aksi === 'tolak') {
+        for (const it of items) {
+          await conn.execute(
+            'UPDATE produk_komoditas SET stok_tersedia = stok_tersedia + ? WHERE produk_id = ?',
+            [it.kuantitas, it.produk_id]
+          );
+        }
+      }
+    });
+
+    return res.json({
+      sukses: true,
+      pesan: aksi === 'terima' ? 'Pesanan diterima.' : 'Pesanan ditolak dan stok dikembalikan.',
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
 export async function daftarOrder(req, res, next) {
   try {
     const { role_user: role, user_id: userId } = req.pengguna;
